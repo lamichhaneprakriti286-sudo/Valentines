@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      z-index: 2;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+
+    .yes:hover {
+      background: #d62839;
+    }
+
+    .yes2 {
+      background: #ffb703;
+      color: #333;
+    }
+
+    .yes2:hover {
+      background: #faa307;
+    }
+
+    #response {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #e63946;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: float 6s infinite ease-in;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <!-- Replace this link with any romantic song you like -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Hey You ❤️</h1>
+    <p>I have something important to ask you…</p>
+    <h2>Will you be my Valentine? 💘</h2>
+
+    <button class="yes" onclick="sayYes()">Yes 😍</button>
+    <button class="yes2" onclick="sayAbsolutelyYes()">Absolutely Yes 💖</button>
+
+    <div id="response"></div>
+  </div>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+
+    function playMusic() {
+      if (music.paused) {
+        music.play();
+      }
+    }
+
+    function sayYes() {
+      playMusic();
+      const response = document.getElementById("response");
+      response.innerHTML = "Mero G, you are just mine and I love you forever ❤️";
+      response.style.display = "block";
+    }
+
+    function sayAbsolutelyYes() {
+      playMusic();
+      const response = document.getElementById("response");
+      response.innerHTML =
+        "You are the beat to my heart, the oxygen to my blood, mero G. I love you forever 💕";
+      response.style.display = "block";
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 30; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 5 + "s";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
